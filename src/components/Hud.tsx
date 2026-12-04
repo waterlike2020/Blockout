@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type PointerEvent } from "react";
+import { KeyPracticePanel } from "@/components/KeyPracticePanel";
 import { NextPreview } from "@/components/NextPreview";
 import { panelButton, primaryButton } from "@/components/styles";
 import { isPieceKey } from "@/game/controls";
@@ -183,6 +184,8 @@ export function Hud() {
         <dt>일시정지</dt>
         <dd className="font-mono text-[#f3efe6]">P / Esc</dd>
       </dl>
+
+      <KeyPracticePanel />
     </aside>
   );
 }
