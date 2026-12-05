@@ -38,7 +38,7 @@ export function KeyPracticePanel() {
   const playablePractice = phase === "ready" || phase === "gameover";
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [sessionSec, setSessionSec] = useState<(typeof SESSION_SECONDS)[number]>(120);
-  const [remainingSec, setRemainingSec] = useState(sessionSec);
+  const [remainingSec, setRemainingSec] = useState<number>(sessionSec);
   const [stage, setStage] = useState<PracticeStage>(1);
   const [target, setTarget] = useState<PracticeTarget>(() => createPracticeTarget(1));
   const [stageHits, setStageHits] = useState(0);
@@ -140,14 +140,19 @@ export function KeyPracticePanel() {
   };
 
   return (
-    <section className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-      <h2 className="text-sm font-semibold text-[#f3efe6]">키 조작 연습 (1~3분)</h2>
+    <section
+      id="key-practice-panel"
+      className="scroll-mt-4 rounded-xl border border-[#ffb15a]/40 bg-[#ffb15a]/[0.06] p-3"
+    >
+      <h2 className="text-sm font-semibold text-[#f3efe6]">키 연습</h2>
       <p className="mt-1 text-xs text-[#9aa3b5]">
-        1단계는 축 선택, 2~3단계는 +/- 방향 정확도를 드릴로 익힙니다.
+        1~3분 드릴: 1단계는 축 선택, 2~3단계는 +/- 방향 정확도를 익힙니다.
       </p>
       {!playablePractice ? (
         <p className="mt-1 text-xs text-[#ffb15a]">연습은 게임 준비/종료 화면에서만 시작할 수 있습니다.</p>
-      ) : null}
+      ) : (
+        <p className="mt-1 text-xs text-[#c9c3b6]">아래에서 시간을 고른 뒤 연습 시작을 누르세요.</p>
+      )}
 
       <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
         {SESSION_SECONDS.map((seconds) => (

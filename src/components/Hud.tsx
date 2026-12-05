@@ -168,7 +168,23 @@ export function Hud() {
             다시 하기
           </button>
         ) : null}
+        {phase === "ready" || phase === "gameover" ? (
+          <button
+            type="button"
+            className={panelButton}
+            onClick={() => {
+              document.getElementById("key-practice-panel")?.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+              });
+            }}
+          >
+            키 연습
+          </button>
+        ) : null}
       </div>
+
+      <KeyPracticePanel />
 
       <dl className="grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1 text-sm text-[#c9c3b6]">
         <dt>이동</dt>
@@ -184,8 +200,6 @@ export function Hud() {
         <dt>일시정지</dt>
         <dd className="font-mono text-[#f3efe6]">P / Esc</dd>
       </dl>
-
-      <KeyPracticePanel />
     </aside>
   );
 }
