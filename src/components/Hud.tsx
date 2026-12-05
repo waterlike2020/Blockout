@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type PointerEvent } from "react";
+import { KeyPracticePanel } from "@/components/KeyPracticePanel";
 import { NextPreview } from "@/components/NextPreview";
 import { panelButton, primaryButton } from "@/components/styles";
 import { isPieceKey } from "@/game/controls";
@@ -167,7 +168,23 @@ export function Hud() {
             다시 하기
           </button>
         ) : null}
+        {phase === "ready" || phase === "gameover" ? (
+          <button
+            type="button"
+            className={panelButton}
+            onClick={() => {
+              document.getElementById("key-practice-panel")?.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+              });
+            }}
+          >
+            키 연습
+          </button>
+        ) : null}
       </div>
+
+      <KeyPracticePanel />
 
       <dl className="grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1 text-sm text-[#c9c3b6]">
         <dt>이동</dt>
