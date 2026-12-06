@@ -1,14 +1,20 @@
 "use client";
 
+import { useEffect } from "react";
 import { GameCanvas } from "@/components/GameCanvas";
 import { Hud } from "@/components/Hud";
 import { PhaseOverlay } from "@/components/PhaseOverlay";
 import { useGameInput } from "@/components/useGameInput";
 import { useGameLoop } from "@/components/useGameLoop";
+import { preloadGameAudio } from "@/game/audio";
 
 export default function Game() {
   useGameInput();
   useGameLoop();
+
+  useEffect(() => {
+    preloadGameAudio();
+  }, []);
 
   return (
     <main

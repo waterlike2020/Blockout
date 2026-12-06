@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { playClearSound, playLockSound, unlockGameAudio } from "@/game/audio";
 import { pullKind } from "@/game/bag";
 import { collapseLayers, createEmptyGrid, fullLayers, isGridEmpty } from "@/game/board";
 import { canPlace, dropDistance, lockPiece, tryRotate, tryTranslate } from "@/game/collision";
@@ -122,6 +123,8 @@ export const useGameStore = create<GameStore>((set, get) => {
     mode: GameMode,
   ) => {
     const locked = lockPiece(grid, piece);
+    const didLock = locked.grid !== grid;
+    if (didLock) playLockSound();
     if (locked.aboveCeiling) {
       set({
         grid: locked.grid,
@@ -164,6 +167,7 @@ export const useGameStore = create<GameStore>((set, get) => {
     start: () => {
       const state = get();
       if (state.phase !== "ready") return;
+      unlockGameAudio();
       placeNext(
         state.grid,
         state.score,
@@ -268,6 +272,7 @@ export const useGameStore = create<GameStore>((set, get) => {
         const grid = collapseLayers(state.grid, state.clearingLayers);
         const reward = clearReward(state.clearingLayers.length, isGridEmpty(grid));
         const phase = state.phase === "paused" ? "paused" : "playing";
+        playClearSound();
         placeNext(
           grid,
           state.score + reward,
